@@ -1,4 +1,5 @@
 
 Data/insurance_data_processed.csv
 Data/MachineLearningRating_v3.txt
-.dvc/Files/
+.dvc/files/
+.dvc/cache/files
