@@ -1,4 +1,19 @@
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeRegressor, DecisionTreeClassifier
+from sklearn.ensemble import RandomForestRegressor, RandomForestClassifier
+from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_error
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, classification_report
+import xgboost as xgb
+import shap
+import warnings
+warnings.filterwarnings('ignore')
 
 def cleaner(df, date_columns):
     """Cleans the raw dataframe, converts date/time columns,
@@ -51,3 +66,43 @@ def cleaner(df, date_columns):
     print(f"📈 Numerical Columns: {len(numerical_cols)}")
     print(f"📅 Converted Date Columns (now 'object' dtype): {len(converted_date_cols)}")
     return temp_df
+
+def preprocess_data(df, numerical_features, categorical_features, target_col):
+    """
+    Preprocess data for modeling
+    """
+    # Create a copy
+    df_processed = df.copy()
+    
+    # Handle missing values in numerical features
+    num_imputer = SimpleImputer(strategy='median')
+    df_processed[numerical_features] = num_imputer.fit_transform(df_processed[numerical_features])
+    
+    # Handle missing values in categorical features
+    for col in categorical_features:
+        df_processed[col] = df_processed[col].fillna('Unknown')
+    
+    # Encode categorical variables
+    # For high-cardinality features, use target encoding or select top categories
+    encoded_features = []
+    
+    for col in categorical_features:
+        if df_processed[col].nunique() > 20:
+            # For high cardinality, keep top 10 categories
+            top_categories = df_processed[col].value_counts().head(10).index
+            df_processed[f'{col}_TopCat'] = df_processed[col].apply(
+                lambda x: x if x in top_categories else 'Other'
+            )
+            # One-hot encode
+            dummies = pd.get_dummies(df_processed[f'{col}_TopCat'], prefix=col, drop_first=True)
+            encoded_features.append(dummies)
+        else:
+            # One-hot encode directly
+            dummies = pd.get_dummies(df_processed[col], prefix=col, drop_first=True)
+            encoded_features.append(dummies)
+    
+    # Combine all features
+    X = pd.concat([df_processed[numerical_features]] + encoded_features, axis=1)
+    y = df_processed[target_col]
+    
+    return X, y, num_imputer

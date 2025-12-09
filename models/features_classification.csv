@@ -1,0 +1,52 @@
+0
+TotalPremium
+SumInsured
+CalculatedPremiumPerTerm
+cubiccapacity
+kilowatts
+Cylinders
+NumberOfDoors
+VehicleAge
+PremiumToSumInsured
+Province_Free State
+Province_Gauteng
+Province_KwaZulu-Natal
+Province_Limpopo
+Province_Mpumalanga
+Province_North West
+Province_Northern Cape
+Province_Western Cape
+VehicleType_Heavy Commercial
+VehicleType_Light Commercial
+VehicleType_Medium Commercial
+VehicleType_Passenger Vehicle
+VehicleType_Unknown
+Gender_Male
+Gender_Not specified
+Gender_Unknown
+MaritalStatus_Not specified
+MaritalStatus_Single
+MaritalStatus_Unknown
+CoverType_Cleaning and Removal of Accident Debris
+CoverType_Emergency Charges
+CoverType_Income Protector
+CoverType_Keys and Alarms
+CoverType_Other
+CoverType_Own Damage
+CoverType_Passenger Liability
+CoverType_Signage and Vehicle Wraps
+CoverType_Third Party
+CoverType_Windscreen
+CoverGroup_Asset Value Preserver
+CoverGroup_Baggage/Luggage
+CoverGroup_Basic Excess Waiver
+CoverGroup_Cash Takings
+CoverGroup_Comprehensive - Taxi
+CoverGroup_Credit Protection
+CoverGroup_Deposit Cover
+"CoverGroup_Fire,Theft and Third Party"
+CoverGroup_Income Protector
+CoverGroup_Motor Comprehensive
+CoverGroup_Standalone passenger liability
+CoverGroup_Third Party Only
+CoverGroup_Trailer

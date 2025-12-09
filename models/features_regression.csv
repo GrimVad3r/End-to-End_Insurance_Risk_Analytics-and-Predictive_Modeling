@@ -1,0 +1,42 @@
+0
+TotalPremium
+SumInsured
+CalculatedPremiumPerTerm
+cubiccapacity
+kilowatts
+Cylinders
+NumberOfDoors
+VehicleAge
+PremiumToSumInsured
+Province_Free State
+Province_Gauteng
+Province_KwaZulu-Natal
+Province_Limpopo
+Province_Mpumalanga
+Province_North West
+Province_Northern Cape
+Province_Western Cape
+VehicleType_Heavy Commercial
+VehicleType_Light Commercial
+VehicleType_Medium Commercial
+VehicleType_Passenger Vehicle
+VehicleType_Unknown
+Gender_Male
+Gender_Not specified
+Gender_Unknown
+MaritalStatus_Not specified
+MaritalStatus_Single
+MaritalStatus_Unknown
+CoverType_Deposit Cover
+CoverType_Emergency Charges
+CoverType_Factory Fitted Sound and Other Electronic Equipment
+CoverType_Income Protector
+CoverType_Keys and Alarms
+CoverType_Own Damage
+CoverType_Roadside Assistance
+CoverType_Third Party
+CoverType_Windscreen
+CoverGroup_Credit Protection
+CoverGroup_Deposit Cover
+CoverGroup_Income Protector
+CoverGroup_Motor Comprehensive
