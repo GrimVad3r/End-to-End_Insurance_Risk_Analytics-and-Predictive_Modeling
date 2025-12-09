@@ -176,19 +176,6 @@ python src/models/train_model.py --model xgboost --target claims
 python src/models/evaluate_model.py --model-path models/xgboost_model.pkl
 ```
 
-## Key Findings
-
-*(This section will be updated as analysis progresses)*
-
-### EDA Insights
-- TBD
-
-### Hypothesis Testing Results
-- TBD
-
-### Model Performance
-- TBD
-
 ## Technologies Used
 
 - **Languages:** Python
